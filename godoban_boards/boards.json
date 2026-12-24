@@ -1,0 +1,10 @@
+{
+  "current": "chesstowork_5f21",
+  "boards": [
+    {
+      "id": "chesstowork_5f21",
+      "name": "ChessToWork",
+      "path": "res://godoban_boards/chesstowork_5f21.json"
+    }
+  ]
+}

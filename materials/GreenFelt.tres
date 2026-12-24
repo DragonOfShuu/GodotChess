@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://70a1gfgq0808"]
+
+[resource]
+resource_name = "GreenFelt"
+cull_mode = 2
+roughness = 0.9818182

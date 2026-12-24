@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://hovhacv6jjp2"]
+
+[ext_resource type="PackedScene" uid="uid://dbwa1dlivmxji" path="res://models/Bishop.glb" id="1_vq1pg"]
+
+[node name="Bishop2" unique_id=1701506787 instance=ExtResource("1_vq1pg")]
