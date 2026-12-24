@@ -2,8 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://8jllwjg4tf8e" path="res://Chessboard.tscn" id="1_3tbxw"]
 
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_gbpx5"]
+mie_eccentricity = -0.13
+ground_color = Color(0.37502855, 0.48194757, 0.5703125, 1)
+energy_multiplier = 2.57
+
+[sub_resource type="Sky" id="Sky_qc5co"]
+sky_material = SubResource("PhysicalSkyMaterial_gbpx5")
+
 [sub_resource type="Environment" id="Environment_3tbxw"]
-ambient_light_color = Color(0.64277923, 0.875, 0.71006894, 1)
+background_mode = 2
+sky = SubResource("Sky_qc5co")
+ambient_light_source = 3
+ambient_light_color = Color(0.7679309, 0.7477664, 0.8125, 1)
+reflected_light_source = 2
 tonemap_mode = 4
 ssr_enabled = true
 ssao_enabled = true

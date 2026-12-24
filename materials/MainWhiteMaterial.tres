@@ -3,9 +3,4 @@
 [resource]
 resource_name = "MainWhiteMaterial"
 cull_mode = 2
-vertex_color_use_as_albedo = true
-metallic = 0.65
-metallic_specular = 0.76
 roughness = 0.27272725
-clearcoat_enabled = true
-clearcoat_roughness = 0.26

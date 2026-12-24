@@ -4,4 +4,5 @@
 [ext_resource type="Script" uid="uid://cffvwogg2di5d" path="res://pieces/king.gd" id="2_4hwgk"]
 
 [node name="King2" unique_id=2126391803 instance=ExtResource("1_v7vo4")]
+transform = Transform3D(-9.910663e-05, 0, -1, 0, 1, 0, 1, 0, -9.910663e-05, 0, 0, 0)
 script = ExtResource("2_4hwgk")

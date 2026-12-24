@@ -2,10 +2,9 @@
 
 [resource]
 resource_name = "BlueGlow"
-transparency = 1
 cull_mode = 2
-albedo_color = Color(0.42578125, 0.42578125, 0.42578125, 1)
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
 roughness = 0.5
 emission_enabled = true
 emission = Color(0.360412, 0.43563363, 1, 1)
-emission_energy_multiplier = 3.4
+emission_energy_multiplier = 2.6999998
