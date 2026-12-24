@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c40rt18e6re70"]
 
 [ext_resource type="PackedScene" uid="uid://bl8kjadj3s7io" path="res://models/Rook.glb" id="1_ib188"]
+[ext_resource type="Script" uid="uid://kmn8wwvmqkm8" path="res://pieces/rook.gd" id="2_j2avg"]
 
 [node name="Rook2" unique_id=226606062 instance=ExtResource("1_ib188")]
+script = ExtResource("2_j2avg")

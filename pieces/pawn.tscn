@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://rxb81f3godf7"]
 
 [ext_resource type="PackedScene" uid="uid://bkh1seqf4m4rf" path="res://models/Pawn.glb" id="1_cuhp4"]
+[ext_resource type="Script" uid="uid://deosl0payq0hu" path="res://pieces/pawn.gd" id="2_6wcmn"]
 
 [node name="Pawn2" unique_id=202482332 instance=ExtResource("1_cuhp4")]
+script = ExtResource("2_6wcmn")

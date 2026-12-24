@@ -11,8 +11,6 @@ sdfgi_enabled = true
 sdfgi_use_occlusion = true
 glow_enabled = true
 
-[sub_resource type="Environment" id="Environment_u7xcy"]
-
 [node name="MainGame" type="Node3D" unique_id=741777178]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1770123017]
@@ -22,11 +20,11 @@ environment = SubResource("Environment_3tbxw")
 
 [node name="Camera3D" type="Camera3D" parent="WorldEnvironment" unique_id=1804852332]
 transform = Transform3D(1, 0, 0, 0, 0.8677655, 0.49697396, 0, -0.49697396, 0.8677655, 0, 10.051, 20.297087)
-environment = SubResource("Environment_u7xcy")
 current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=895395147]
 transform = Transform3D(0.78434193, 0.5748635, -0.23310873, 0, 0.37578258, 0.92670786, 0.6203287, -0.7268558, 0.29474205, 0, 12.01472, 0)
+shadow_enabled = true
 
 [node name="Control" type="Control" parent="." unique_id=133383091]
 layout_mode = 3

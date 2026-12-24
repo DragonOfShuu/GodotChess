@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://hovhacv6jjp2"]
 
 [ext_resource type="PackedScene" uid="uid://dbwa1dlivmxji" path="res://models/Bishop.glb" id="1_vq1pg"]
+[ext_resource type="Script" uid="uid://e2xmicob4vh8" path="res://pieces/bishop.gd" id="2_5s3ox"]
 
 [node name="Bishop2" unique_id=1701506787 instance=ExtResource("1_vq1pg")]
+script = ExtResource("2_5s3ox")

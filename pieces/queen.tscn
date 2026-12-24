@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b8uoyja7b4pr2"]
 
 [ext_resource type="PackedScene" uid="uid://dy5mj378hh344" path="res://models/Queen.glb" id="1_shiw1"]
+[ext_resource type="Script" uid="uid://n3f3a4glb5kl" path="res://pieces/queen.gd" id="2_ntih4"]
 
 [node name="Queen2" unique_id=1260281232 instance=ExtResource("1_shiw1")]
+script = ExtResource("2_ntih4")
