@@ -7,6 +7,8 @@ extends Node
 ## 0 is player 1, 1 is player 2. (You know, 0-based indexing cause programming :thumbs_up:)
 @export var playerTurn: int = 0
 
+@export var actualBoard: 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

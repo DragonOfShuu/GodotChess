@@ -10,41 +10,19 @@ const PAWN_MODEL = preload("res://pieces/pawn.tscn")
 const MARGIN_PERCENT: float = 0.05
 const CELL_PERCENT: float = (1 - MARGIN_PERCENT*2)/8
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	print("Running ready")
-	setupGame()
+func setupGame(state: GameState) -> void:
+	var board: Array[ChessPiece] = state.board
+	for index in board.size():
+		var piece = board[index]
+		if piece == null:
+			continue
 
-func setupGame() -> void:
-	fillRow(7, true, false)
-	fillRow(6, true, true)
-	fillRow(1, false, true)
-	fillRow(0, false, false)
-	
-func fillRow(row: int, is_black: bool = true, is_pawns: bool = true) -> void:
-	const MODEL_ORDER = [
-		ROOK_MODEL,
-		KNIGHT_MODEL,
-		BISHOP_MODEL,
-		KING_MODEL,
-		QUEEN_MODEL,
-		BISHOP_MODEL,
-		KNIGHT_MODEL,
-		ROOK_MODEL
-	]
-	var pawns = range(8).map(func(_i): return PAWN_MODEL)
-	
-	var models = pawns if is_pawns else MODEL_ORDER
-	
-	for i in models.size():
-		var model: PackedScene = models[i]
-		var model_obj: ChessPiece = model.instantiate()
-		model_obj.name = "%sw_%d" % [model.resource_name, i]
-
-		model_obj.position = getCellLocation3d(i, row)
-		model_obj.rotation = Vector3(0, 0 if is_black else PI, 0)
-		self.add_child(model_obj)
-		model_obj.set_color(is_black)
+		var is_black = piece.piece_is_black
+		var loc = ChessGameUtils.get_coord_from_board(index, state.boardSize.x)
+		piece.position = getCellLocation3d(loc.x, loc.y)
+		piece.rotation = Vector3(0, 0 if is_black else PI, 0)
+		self.add_child(piece)
+		piece.set_color(is_black)
 
 ## Gets the real local location of a cell based on a 0-based index of both cells.
 ## x = letters, y = numbers. Meaning, A1 = (0, 0) & C4 = (2, 3)
