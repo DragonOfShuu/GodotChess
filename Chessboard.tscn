@@ -11,8 +11,9 @@ albedo_texture = ExtResource("1_05cea")
 material = SubResource("StandardMaterial3D_pn3uu")
 size = Vector2(30, 30)
 
-[node name="Node3D" type="Node3D" unique_id=1961533242]
+[node name="Node3D" type="Node3D" unique_id=1961533242 node_paths=PackedStringArray("meshInstance")]
+script = ExtResource("2_05cea")
+meshInstance = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1031310102]
 mesh = SubResource("PlaneMesh_7lqjn")
-script = ExtResource("2_05cea")

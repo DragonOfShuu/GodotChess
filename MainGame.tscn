@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cxcmwfxva4pad"]
 
 [ext_resource type="PackedScene" uid="uid://8jllwjg4tf8e" path="res://Chessboard.tscn" id="1_3tbxw"]
+[ext_resource type="Script" uid="uid://dxhyrny8jsjmy" path="res://chess_orchestrator.gd" id="1_e3m3f"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_gbpx5"]
 mie_eccentricity = -0.13
@@ -28,8 +29,6 @@ glow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1770123017]
 environment = SubResource("Environment_3tbxw")
 
-[node name="Node3D" parent="WorldEnvironment" unique_id=1961533242 instance=ExtResource("1_3tbxw")]
-
 [node name="Camera3D" type="Camera3D" parent="WorldEnvironment" unique_id=1804852332]
 transform = Transform3D(1, 0, 0, 0, 0.8677655, 0.49697396, 0, -0.49697396, 0.8677655, 0, 10.051, 20.297087)
 current = true
@@ -37,6 +36,12 @@ current = true
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=895395147]
 transform = Transform3D(0.78434193, 0.5748635, -0.23310873, 0, 0.37578258, 0.92670786, 0.6203287, -0.7268558, 0.29474205, 0, 12.01472, 0)
 shadow_enabled = true
+
+[node name="ChessOrchestrator" type="Node3D" parent="WorldEnvironment" unique_id=1520820135 node_paths=PackedStringArray("actualChessboard")]
+script = ExtResource("1_e3m3f")
+actualChessboard = NodePath("Chessboard")
+
+[node name="Chessboard" parent="WorldEnvironment/ChessOrchestrator" unique_id=1961533242 instance=ExtResource("1_3tbxw")]
 
 [node name="Control" type="Control" parent="." unique_id=133383091]
 layout_mode = 3

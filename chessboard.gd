@@ -1,4 +1,5 @@
-extends MeshInstance3D
+class_name Chessboard
+extends Node3D
 
 const ROOK_MODEL = preload("res://pieces/rook.tscn")
 const KNIGHT_MODEL = preload("res://pieces/knight.tscn")
@@ -10,6 +11,8 @@ const PAWN_MODEL = preload("res://pieces/pawn.tscn")
 const MARGIN_PERCENT: float = 0.05
 const CELL_PERCENT: float = (1 - MARGIN_PERCENT*2)/8
 
+@export var meshInstance: MeshInstance3D
+
 func setupGame(state: GameState) -> void:
 	var board: Array[ChessPiece] = state.board
 	for index in board.size():
@@ -20,8 +23,9 @@ func setupGame(state: GameState) -> void:
 		var is_black = piece.piece_is_black
 		var loc = ChessGameUtils.get_coord_from_board(index, state.boardSize.x)
 		piece.position = getCellLocation3d(loc.x, loc.y)
-		piece.rotation = Vector3(0, 0 if is_black else PI, 0)
-		self.add_child(piece)
+		var yRotation = PI if is_black else 0.0
+		piece.rotation = Vector3(0, yRotation, 0)
+		meshInstance.add_child(piece)
 		piece.set_color(is_black)
 
 ## Gets the real local location of a cell based on a 0-based index of both cells.
@@ -29,7 +33,7 @@ func setupGame(state: GameState) -> void:
 ## [param x]: A 0-based index of the letter cell
 ## [param y]: A 0-based index of the number cell
 func getCellLocation(x: int, y: int) -> Vector2:
-	var meshRef: Mesh = self.mesh
+	var meshRef: Mesh = meshInstance.mesh
 	if meshRef is not PlaneMesh:
 		push_error("Mesh is not an instance of plane, and cannot be a chessboard in the current implementation.")
 		return Vector2(0, 0)
@@ -52,7 +56,3 @@ func getCellLocation(x: int, y: int) -> Vector2:
 func getCellLocation3d(x: int, y: int) -> Vector3:
 	var loc: Vector2 = getCellLocation(x, y)
 	return Vector3(loc.x, 0, loc.y)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
