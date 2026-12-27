@@ -8,6 +8,7 @@ const KING_MODEL = preload("res://pieces/king.tscn")
 const QUEEN_MODEL = preload("res://pieces/queen.tscn")
 const PAWN_MODEL = preload("res://pieces/pawn.tscn")
 
+const CELL_SELECTOR_MODEL = preload("res://pieces/selection/cell_selectable.tscn")
 
 func provide() -> Array[ChessPiece]:
 	if boardSize.y < 4 or boardSize.x < 8:
@@ -18,9 +19,6 @@ func provide() -> Array[ChessPiece]:
 	board.append_array(newRow(boardSize.x, true, true))
 	for i in (boardSize.y-4)*boardSize.x:
 		board.append(null)
-	#range(boardSize.y-4).map(func():
-	#	board.append_array(range(boardSize.x).map(func(): return null))
-	#)
 	board.append_array(newRow(boardSize.x, false, true))
 	board.append_array(newRow(boardSize.x, false, false))
 	return board
@@ -47,11 +45,22 @@ func newRow(boardX: int, is_black: bool = true, is_pawns: bool = true) -> Array[
 			continue
 		var model: PackedScene = models[i]
 		var model_obj: ChessPiece = model.instantiate()
-		model_obj.name = "%sw_%d" % [model.resource_name, i]
+		model_obj.name = "%s%s_%d" % [model.resource_name, 'b' if is_black else 'w', i]
 
 		model_obj.set_color(is_black)
 		row.append(model_obj)
 	
 	return row
 
-	
+func provide_selectors() -> Array[CellSelectable]:
+	var new_shi: Array[CellSelectable] = []
+	for y in boardSize.y:
+		for x in boardSize.x:
+			var model: CellSelectable = CELL_SELECTOR_MODEL.instantiate()
+			model.set_coordinate(Vector2i(x, y))
+			model.name = "selector_%s_%s" % [x,y]
+			new_shi.append(model)
+			
+	return new_shi
+			
+			

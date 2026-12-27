@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://rf7gt72wa02o"]
+
+[ext_resource type="PackedScene" uid="uid://cedn200uvm247" path="res://models/MoveableTo.glb" id="1_8vtmq"]
+[ext_resource type="Script" uid="uid://digdtlrh1rbu6" path="res://pieces/selection/cell_selectable_indicator.gd" id="2_q4dd5"]
+[ext_resource type="Material" uid="uid://b3661oehxggfi" path="res://materials/selector_indicators/CenterDomeSelectable.tres" id="3_oq6rr"]
+[ext_resource type="Material" uid="uid://clkp1v75qxm8o" path="res://materials/selector_indicators/CenterDomeSelectableKill.tres" id="4_p6t6j"]
+[ext_resource type="Material" uid="uid://3wf0qbgxajhv" path="res://materials/selector_indicators/OuterRingSelectable.tres" id="5_sjlvy"]
+[ext_resource type="Material" uid="uid://craigmrth4hfh" path="res://materials/selector_indicators/OuterRingSelectableKill.tres" id="6_a7f4w"]
+
+[node name="MoveableTo" unique_id=1447523885 node_paths=PackedStringArray("mesh_ref") instance=ExtResource("1_8vtmq")]
+script = ExtResource("2_q4dd5")
+mesh_ref = NodePath("SelectorDome")
+dome_green = ExtResource("3_oq6rr")
+dome_red = ExtResource("4_p6t6j")
+outer_ring_green = ExtResource("5_sjlvy")
+outer_ring_red = ExtResource("6_a7f4w")
+
+[node name="SelectorDome" parent="." index="0" unique_id=1881564247]
+layers = 2

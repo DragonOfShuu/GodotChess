@@ -4,6 +4,7 @@ extends Node
 var boardProvider: BoardProvider
 
 @export var board: Array[ChessPiece] = []
+@export var selectors: Array[CellSelectable] = []
 @export var boardSize: Vector2i = Vector2i(8,8)
 
 ## 0 is player 1, 1 is player 2. (You know, 0-based indexing cause programming :thumbs_up:)
@@ -14,6 +15,7 @@ signal board_changed(board: Array[ChessPiece])
 func _init(_boardProvider: BoardProvider) -> void:
 	boardProvider = _boardProvider
 	board = boardProvider.provide()
+	selectors = boardProvider.provide_selectors()
 
 func get_index_from_board(x: int, y: int) -> int:
 	return ChessGameUtils.get_index_from_board(x, y, boardSize.x)

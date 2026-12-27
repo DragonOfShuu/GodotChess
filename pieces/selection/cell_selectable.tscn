@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dlu30sgtfp14r"]
+
+[ext_resource type="Script" uid="uid://movwylmjgqi" path="res://pieces/selection/cell_selectable.gd" id="1_qapuo"]
+[ext_resource type="Material" uid="uid://dr6ycxkdug4wi" path="res://materials/selector_indicators/invisible_glass.tres" id="2_qkeid"]
+[ext_resource type="PackedScene" uid="uid://rf7gt72wa02o" path="res://pieces/selection/cell_selectable_indicator.tscn" id="3_oyovm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u3m00"]
+material = ExtResource("2_qkeid")
+size = Vector3(1, 0.017529294, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_te65v"]
+size = Vector3(1, 0.26953125, 1)
+
+[node name="PieceSelection" type="Node3D" unique_id=47076907 node_paths=PackedStringArray("selection_mesh", "collision_shape", "moveable_to_indicator")]
+script = ExtResource("1_qapuo")
+selection_mesh = NodePath("StaticBody3D/MeshInstance3D")
+collision_shape = NodePath("StaticBody3D/CollisionShape3D")
+moveable_to_indicator = NodePath("StaticBody3D/MoveableTo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=641447605]
+collision_layer = 3
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1057617319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0087646395, 0)
+mesh = SubResource("BoxMesh_u3m00")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1479495843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13476563, 0)
+shape = SubResource("BoxShape3D_te65v")
+debug_fill = false
+
+[node name="MoveableTo" parent="StaticBody3D" unique_id=1447523885 instance=ExtResource("3_oyovm")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[connection signal="input_event" from="StaticBody3D" to="." method="_on_input_event"]
