@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://rf7gt72wa02o" path="res://pieces/selection/cell_selectable_indicator.tscn" id="3_oyovm"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_u3m00"]
+resource_local_to_scene = true
 material = ExtResource("2_qkeid")
 size = Vector3(1, 0.017529294, 1)
 

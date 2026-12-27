@@ -9,6 +9,7 @@ func _ready() -> void:
 	self.add_child(gameState)
 	actualChessboard.setupGame(gameState)
 
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

@@ -16,4 +16,5 @@ outer_ring_green = ExtResource("5_sjlvy")
 outer_ring_red = ExtResource("6_a7f4w")
 
 [node name="SelectorDome" parent="." index="0" unique_id=1881564247]
+visible = false
 layers = 2

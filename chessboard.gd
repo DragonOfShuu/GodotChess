@@ -37,7 +37,7 @@ func setupGame(state: GameState) -> void:
 
 		var is_black = piece.piece_is_black
 		piece.position = position_in_3d
-		var yRotation = PI if is_black else 0.0
+		var yRotation = 0.0 if is_black else PI
 		piece.rotation = Vector3(0, yRotation, 0)
 		meshInstance.add_child(piece)
 		piece.set_color(is_black)

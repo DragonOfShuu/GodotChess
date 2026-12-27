@@ -15,12 +15,12 @@ func provide() -> Array[ChessPiece]:
 		push_error("Board not big enough")
 		return range(boardSize.x * boardSize.y).map(func(): return null)
 	var board: Array[ChessPiece] = []
-	board.append_array(newRow(boardSize.x, true, false))
-	board.append_array(newRow(boardSize.x, true, true))
+	board.append_array(newRow(boardSize.x, false, false))
+	board.append_array(newRow(boardSize.x, false, true))
 	for i in (boardSize.y-4)*boardSize.x:
 		board.append(null)
-	board.append_array(newRow(boardSize.x, false, true))
-	board.append_array(newRow(boardSize.x, false, false))
+	board.append_array(newRow(boardSize.x, true, true))
+	board.append_array(newRow(boardSize.x, true, false))
 	return board
 	
 func newRow(boardX: int, is_black: bool = true, is_pawns: bool = true) -> Array[ChessPiece]:
@@ -28,8 +28,8 @@ func newRow(boardX: int, is_black: bool = true, is_pawns: bool = true) -> Array[
 		ROOK_MODEL,
 		KNIGHT_MODEL,
 		BISHOP_MODEL,
-		KING_MODEL,
 		QUEEN_MODEL,
+		KING_MODEL,
 		BISHOP_MODEL,
 		KNIGHT_MODEL,
 		ROOK_MODEL
