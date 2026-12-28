@@ -7,7 +7,7 @@ var boardProvider: BoardProvider
 @export var selectors: Array[CellSelectable] = []
 @export var boardSize: Vector2i = Vector2i(8,8)
 
-## 0 is player 1, 1 is player 2. (You know, 0-based indexing cause programming :thumbs_up:)
+## 0 is player 1, 1 is player 2. (You know, 0-based indexing cause programming 👍)
 @export var playerTurn: int = 0
 
 signal board_changed(board: Array[ChessPiece])
@@ -26,4 +26,9 @@ func get_coord_from_board(index: int) -> Vector2i:
 func set_board(newBoard: Array[ChessPiece]):
 	board = newBoard
 	board_changed.emit(newBoard)
+
+func tile_exists_vec(tile: Vector2i):
+	tile_exists(tile.x, tile.y)
 	
+func tile_exists(x: int, y: int) -> bool:
+	return not (x > boardSize.x-1 or x < 0 or y > boardSize.y-1 or y < 0)
