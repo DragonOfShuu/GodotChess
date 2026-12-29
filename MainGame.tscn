@@ -3,13 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://8jllwjg4tf8e" path="res://Chessboard.tscn" id="1_3tbxw"]
 [ext_resource type="Script" uid="uid://dxhyrny8jsjmy" path="res://chess_orchestrator.gd" id="1_e3m3f"]
 
-[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_gbpx5"]
-mie_eccentricity = -0.13
-ground_color = Color(0.37502855, 0.48194757, 0.5703125, 1)
-energy_multiplier = 2.57
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5kj00"]
+sky_top_color = Color(0.385, 0.495, 0.55, 1)
+sky_horizon_color = Color(0.70980394, 0.53333336, 0.34117648, 1)
+ground_bottom_color = Color(0.2, 0.15820001, 0.13399999, 1)
+ground_horizon_color = Color(0.70980394, 0.53333336, 0.34117648, 1)
+ground_curve = 0.16564311
+sun_angle_max = 49.26
+sun_curve = 0.03749995
 
 [sub_resource type="Sky" id="Sky_qc5co"]
-sky_material = SubResource("PhysicalSkyMaterial_gbpx5")
+sky_material = SubResource("ProceduralSkyMaterial_5kj00")
 
 [sub_resource type="Environment" id="Environment_3tbxw"]
 background_mode = 2
@@ -34,7 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 0.8677655, 0.49697396, 0, -0.49697396, 0.867
 current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=895395147]
-transform = Transform3D(0.78434193, 0.5748635, -0.23310873, 0, 0.37578258, 0.92670786, 0.6203287, -0.7268558, 0.29474205, 0, 12.01472, 0)
+transform = Transform3D(0.6152012, 0.3335935, -0.71431285, -0.07966806, 0.9277309, 0.3646484, 0.78433436, -0.16742429, 0.5973179, 0, 12.01472, 0)
 shadow_enabled = true
 
 [node name="ChessOrchestrator" type="Node3D" parent="WorldEnvironment" unique_id=1520820135 node_paths=PackedStringArray("actualChessboard")]
@@ -42,6 +46,7 @@ script = ExtResource("1_e3m3f")
 actualChessboard = NodePath("Chessboard")
 
 [node name="Chessboard" parent="WorldEnvironment/ChessOrchestrator" unique_id=1961533242 instance=ExtResource("1_3tbxw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01164341, 0.038686752, -0.004650116)
 
 [node name="Control" type="Control" parent="." unique_id=133383091]
 layout_mode = 3

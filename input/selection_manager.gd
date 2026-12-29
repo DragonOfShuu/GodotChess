@@ -1,3 +1,4 @@
+class_name SelectionManager
 extends Node3D
 
 @export var game_state: GameState
